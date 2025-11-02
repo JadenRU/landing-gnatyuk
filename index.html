@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Надежда Гнатюк — косметолог с медицинским образованием</title>
+  <meta name="description" content="Косметолог с медицинским образованием. Забота о вашей красоте и здоровье кожи. Онлайн-запись, сертификаты, отзывы." />
+  <style>
+    /* Базовый стиль — чистый, современный, адаптивный */
+    :root{--accent:#d46b9a;--muted:#f6f3f6;--text:#222;--card:#fff;--glass: rgba(255,255,255,0.6)}
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, Arial, sans-serif;margin:0;color:var(--text);background:linear-gradient(180deg,#fff 0%, var(--muted) 100%)}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+    header{display:flex;align-items:center;gap:16px;padding:18px 0}
+    .logo{display:flex;align-items:center;gap:12px}
+    .logo img{width:72px;height:72px;border-radius:12px;object-fit:cover;box-shadow:0 6px 18px rgba(0,0,0,0.08)}
+    h1{margin:0;font-size:24px}
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-top:12px}
+    .hero-card{background:var(--card);padding:20px;border-radius:16px;box-shadow:0 8px 30px rgba(17,17,17,0.06)}
+    .hero-info h2{margin:0 0 8px;font-size:22px}
+    .lead{color:#555;margin:0 0 12px}
+    .cta{display:flex;gap:12px}
+    .btn{background:var(--accent);color:#fff;padding:10px 16px;border-radius:10px;border:0;cursor:pointer;font-weight:600}
+    .btn.ghost{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+
+    /* services */
+    .services{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}
+    .service{background:var(--card);padding:14px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,0.04)}
+    .service h3{margin:0 0 8px;font-size:16px}
+    .price{font-weight:700}
+
+    /* reviews */
+    .reviews{margin-top:18px;display:grid;gap:12px}
+    .review{background:var(--card);padding:12px;border-radius:10px}
+
+    /* certificates */
+    .certs{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    .certs img{width:180px;height:120px;object-fit:cover;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,0.05)}
+
+    /* contacts */
+    .contacts{display:flex;gap:12px;align-items:center}
+    .contact-btn{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;background:var(--card);text-decoration:none;color:var(--text);box-shadow:0 6px 18px rgba(0,0,0,0.04)}
+
+    footer{margin:28px 0 120px;color:#555}
+
+    /* booking modal */
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.35);z-index:60}
+    .modal.open{display:flex}
+    .modal-card{background:var(--card);padding:20px;border-radius:12px;width:420px;max-width:94%;box-shadow:0 12px 34px rgba(0,0,0,0.18)}
+    label{display:block;font-size:13px;margin:8px 0 6px}
+    input[type=text], input[type=email], input[type=tel], select, textarea, input[type=date], input[type=time]{width:100%;padding:10px;border-radius:8px;border:1px solid #e6e6e6}
+    .row{display:flex;gap:8px}
+    .muted{font-size:13px;color:#666}
+
+    @media (max-width:880px){.hero{grid-template-columns:1fr;}.services{grid-template-columns:1fr}.logo img{width:64px;height:64px}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <img src="https://via.placeholder.com/300x300.png?text=Н.Гнатюк" alt="Надежда Гнатюк">
+        <div>
+          <div style="font-weight:700">Гнатюк Надежда Георгиевна</div>
+          <div style="font-size:13px;color:#666">Косметолог с медицинским образованием</div>
+        </div>
+      </div>
+      <div style="margin-left:auto" class="contacts">
+        <a class="contact-btn" href="https://t.me/">Telegram</a>
+        <a class="contact-btn" href="https://wa.me/">WhatsApp</a>
+        <a class="contact-btn" href="https://vk.com/club233204062" target="_blank">VK • Группа</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-card hero-info">
+          <h2>Забота о вашей красоте и здоровье кожи</h2>
+          <p class="lead">Косметолог с медицинским образованием, индивидуальный подход, безопасные процедуры и современные методики.</p>
+          <ul class="muted">
+            <li>Опыт работы более 7 лет</li>
+            <li>Медицинская квалификация и сертификаты</li>
+            <li>Профессиональные препараты и стерильность</li>
+          </ul>
+          <div style="margin-top:14px" class="cta">
+            <button class="btn" id="openBooking">Записаться онлайн</button>
+            <a class="btn ghost" href="#services">Услуги и цены</a>
+          </div>
+        </div>
+
+        <div class="hero-card" style="text-align:center">
+          <img src="https://via.placeholder.com/380x240.png?text=Фото+мастера" alt="Надежда" style="width:100%;height:240px;object-fit:cover;border-radius:12px;margin-bottom:12px">
+          <div style="font-weight:700">Надежда Гнатюк</div>
+          <div class="muted">Косметолог, медицинское образование</div>
+          <div style="margin-top:10px" class="muted">Кабинет по адресу: г. (указать адрес)</div>
+        </div>
+      </section>
+
+      <section id="services" style="margin-top:18px">
+        <h3>Услуги и цены</h3>
+        <div class="services">
+          <div class="service">
+            <h3>Чистка лица</h3>
+            <div class="muted">Классическая / комедональная</div>
+            <div class="price">1500 ₽</div>
+          </div>
+          <div class="service">
+            <h3>Пилинг</h3>
+            <div class="muted">Химический поверхностный</div>
+            <div class="price">2000 ₽</div>
+          </div>
+          <div class="service">
+            <h3>Уход</h3>
+            <div class="muted">Косметологические уходовые процедуры</div>
+            <div class="price">1200 ₽</div>
+          </div>
+          <div class="service">
+            <h3>Массаж лица</h3>
+            <div class="muted">Лифтинг-мануальный</div>
+            <div class="price">900 ₽</div>
+          </div>
+          <div class="service">
+            <h3>Инъекции (ботокс/филлер)</h3>
+            <div class="muted">Консультация обязательна</div>
+            <div class="price">По договорённости</div>
+          </div>
+          <div class="service">
+            <h3>Консультация</h3>
+            <div class="muted">Оценка состояния кожи и план процедур</div>
+            <div class="price">500 ₽</div>
+          </div>
+        </div>
+      </section>
+
+      <section style="margin-top:18px">
+        <h3>Онлайн-запись</h3>
+        <p class="muted">Выберите услугу, дату и удобное время. После записи мастер получит уведомление в Telegram, вы получите подтверждение и напоминания.</p>
+        <div style="margin-top:10px">
+          <button class="btn" id="openBooking2">Записаться</button>
+        </div>
+      </section>
+
+      <section style="margin-top:18px">
+        <h3>Отзывы клиентов</h3>
+        <div class="reviews">
+          <div class="review">«Очень довольна процедурой! Кожа стала лучше уже через неделю.» — Алена</div>
+          <div class="review">«Профессиональный подход, всё аккуратно и комфортно.» — Марина</div>
+        </div>
+      </section>
+
+      <section style="margin-top:18px">
+        <h3>Сертификаты и образование</h3>
+        <div class="certs">
+          <img src="https://via.placeholder.com/320x220.png?text=Сертификат+1" alt="сертификат">
+          <img src="https://via.placeholder.com/320x220.png?text=Сертификат+2" alt="сертификат">
+        </div>
+      </section>
+
+      <section style="margin-top:18px">
+        <h3>Контакты</h3>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+          <div>Кабинет: (указать адрес)</div>
+          <a class="contact-btn" href="https://t.me/">Написать в Telegram</a>
+          <a class="contact-btn" href="https://wa.me/">WhatsApp</a>
+          <a class="contact-btn" href="https://vk.com/club233204062">VK • Группа</a>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div>© Надежда Гнатюк — косметолог с медицинским образованием</div>
+    </footer>
+  </div>
+
+  <!-- Booking modal -->
+  <div class="modal" id="bookingModal" role="dialog" aria-hidden="true">
+    <div class="modal-card">
+      <h3>Онлайн-запись</h3>
+      <form id="bookingForm">
+        <label for="service">Услуга</label>
+        <select id="service" name="service" required>
+          <option value="Чистка лица">Чистка лица — 1500 ₽</option>
+          <option value="Пилинг">Пилинг — 2000 ₽</option>
+          <option value="Уход">Уход — 1200 ₽</option>
+          <option value="Массаж лица">Массаж лица — 900 ₽</option>
+          <option value="Инъекции">Инъекции — по договорённости</option>
+          <option value="Консультация">Консультация — 500 ₽</option>
+        </select>
+
+        <label for="name">Ваше имя</label>
+        <input type="text" id="name" name="name" required />
+
+        <label for="phone">Телефон</label>
+        <input type="tel" id="phone" name="phone" placeholder="+371XXXXXXXX" required />
+
+        <label for="email">E‑mail (опционально)</label>
+        <input type="email" id="email" name="email" />
+
+        <label for="tg">Telegram username (если хотите подтверждение в Telegram)</label>
+        <input type="text" id="tg" name="tg" placeholder="@username" />
+
+        <div class="row">
+          <div style="flex:1">
+            <label for="date">Дата</label>
+            <input type="date" id="date" name="date" required />
+          </div>
+          <div style="width:140px">
+            <label for="time">Время</label>
+            <input type="time" id="time" name="time" required />
+          </div>
+        </div>
+
+        <label for="notes">Комментарий (аллергии, пожелания)</label>
+        <textarea id="notes" name="notes" rows="3"></textarea>
+
+        <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end">
+          <button type="button" class="btn ghost" id="cancelBooking">Отмена</button>
+          <button type="submit" class="btn">Отправить запись</button>
+        </div>
+
+        <div id="bookingMsg" class="muted" style="margin-top:8px"></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Модальное окно
+    const openBooking = () => document.getElementById('bookingModal').classList.add('open');
+    const closeBooking = () => document.getElementById('bookingModal').classList.remove('open');
+    document.getElementById('openBooking').addEventListener('click', openBooking);
+    document.getElementById('openBooking2').addEventListener('click', openBooking);
+    document.getElementById('cancelBooking').addEventListener('click', closeBooking);
+
+    // Set default date to tomorrow
+    const dateInput = document.getElementById('date');
+    const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate()+1);
+    dateInput.valueAsDate = tomorrow;
+
+    // Submit booking
+    document.getElementById('bookingForm').addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const form = e.target;
+      const data = new FormData(form);
+      const msgElem = document.getElementById('bookingMsg');
+      msgElem.textContent = 'Отправка...';
+
+      try{
+        const res = await fetch('book.php', {method:'POST',body:data});
+        const json = await res.json();
+        if(json.success){
+          msgElem.textContent = 'Запись принята. Вам отправлено подтверждение.';
+          form.reset();
+          // close modal after short delay
+          setTimeout(()=>{closeBooking();msgElem.textContent='';},1600);
+        } else {
+          msgElem.textContent = json.error || 'Ошибка при отправке.';
+        }
+      } catch(err){
+        msgElem.textContent = 'Сеть или сервер недоступны.';
+      }
+    });
+  </script>
+</body>
+</html>
